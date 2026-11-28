@@ -148,5 +148,12 @@ void building_print(const struct Building* b) {
 }
 
 void building_cleanup(struct Building* b) {
-  (void)b;
+  // clean hunters
+  for (int i=0; i < b->hunter_count; i++) {
+    free(b->hunters[i]);
+  }
+  free(b->hunters);
+  b->hunters = NULL;
+  b->hunter_count = 0;
+  b->hunter_capacity = 0;
 }
