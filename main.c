@@ -2,6 +2,7 @@
 
 #include "defs.h"
 #include <string.h>
+#include <stdlib.h>
 
 #define MAX_ROOMS 32
 
@@ -95,20 +96,30 @@ int hunter_load(struct Building* b, const char* path) {
     if (b->hunters == NULL) {
       return C_ERR_ALLOC;
     }
-    uint8_t hunter_record[3];
-    while (fread(&hunter_record, 1, sizeof(hunter_record), ))
-    if (b->hunter_count == b->hunter_capacity) {
-      int new_capacity = b->hunter_capacity *2;
-      Hunter **temp = malloc(new_capacity * sizeof(Hunter *));
-      if (temp == NULL) {
+    uint8_t hunter_record[24];
+    while (fread(&hunter_record, sizeof(hunter_record), 1, fp)) {
+      b->hunters[b->hunter_count] = malloc(sizeof(Hunter));
+      if (b->hunters[b->hunter_count] == NULL) {
+        fclose(fp);
         return C_ERR_ALLOC;
       }
-      for (int i=0; i < b->hunter_count; i++) {
-        temp[i] == b->hunters[i];
+      memcpy(b->hunters[b->hunter_count]->name, hunter_record, sizeof(hunter_record));
+      printf("%s\n", b->hunters[b->hunter_count]->name);
+      b->hunter_count++;
+      
+      if (b->hunter_count == b->hunter_capacity) {
+        int new_capacity = b->hunter_capacity *2;
+        Hunter **temp = malloc(new_capacity * sizeof(Hunter *));
+        if (temp == NULL) {
+          return C_ERR_ALLOC;
+        }
+        for (int i=0; i < b->hunter_count; i++) {
+          temp[i] = b->hunters[i];
+        }
+        free(b->hunters);
+        b->hunters = temp;
+        b->hunter_capacity = new_capacity;
       }
-      free(b->hunters);
-      b->hunters = temp;
-      b->capacity = new_capacity;
     }
     fclose(fp);
     return C_OK;
@@ -137,5 +148,5 @@ void building_print(const struct Building* b) {
 }
 
 void building_cleanup(struct Building* b) {
-  
+  (void)b;
 }
