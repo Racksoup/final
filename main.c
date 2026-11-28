@@ -1,0 +1,141 @@
+#include <stdio.h>
+
+#include "defs.h"
+#include <string.h>
+
+#define MAX_ROOMS 32
+
+/* A starting point: change this file however you like. */
+int main(int argc, char* argv[])
+{
+    struct Config config;
+    if (tools_parse_args(argc, argv, &config) != C_OK) return 1;
+
+    // TODO: load the building, then the crew, then place the ghost.
+    Building building;
+    building_load(&building, argv[1]);
+    hunter_load(&building, argv[2]);
+    // TODO: run the drill: sequential, or threaded with --threaded.
+    // TODO: print the results.
+    building_print(&building);
+    // TODO: clean up the building.
+    building_cleanup(&building);
+    return 0;
+}
+
+int building_load(Building* b, const char* path) {
+    // -*- Read File -*-
+    FILE* fp = fopen(path, "rf");
+    if (fp == NULL) {
+      perror("fopen");
+      return C_ERR_IO;
+    }
+
+    // -*- Make Header -*-
+    Header header;
+    if (fread(&header, sizeof(header), 1, fp) !=1) {
+      fprintf(stderr, "Header read failed\n");
+      fclose(fp);
+      return C_ERR_IO;
+    }
+    if (memcmp(&header.magic, "BLDG", 4) != 0) {
+      return C_ERR_BAD_INPUT;
+    }
+    if (header.room_count < 1 || header.room_count > 32 ||
+        header.entry > header.room_count) {
+      return C_ERR_BAD_INPUT;
+    }
+    // -*- Make Building, Van -*-
+    b->entry = header.entry;
+    b->room_count = header.room_count;
+    Van van;
+    van.devices[EMF] = header.emf;
+    van.devices[RADIO] = header.radio;
+    van.devices[TEMPERATURE] = header.temperature;
+    van.devices[FINGERPRINTS] = header.fingerprints;
+    van.devices[WRITING] = header.writing;
+    b->van = van;
+    //printf("entry: %u, roomcount: %u, emf: %u, radio: %u, temp: %u, fingerprints: %u, writing: %u\n", b->entry, b->room_count, b->van.devices[0], b->van.devices[1], b->van.devices[2], b->van.devices[3], b->van.devices[4]);
+    // -*- Make Rooms -*-
+    Room_Record room_records[b->room_count];
+    for (int i=0; i<b->room_count; i++) {
+      if (fread(&room_records[i], 28, 1, fp) !=1) {
+        fprintf(stderr, "Room read failed\n");
+        fclose(fp);
+        return C_ERR_IO;
+      }
+    }
+    //printf("room: %.24s, connections: %u\n", (char *)room_records[1].name, room_records[1].connections);
+    for (int i=0; i<b->room_count; i++) {
+      strcpy(b->rooms[i].name, (char *)room_records[i].name);
+      for (int j=0; j<32; j++) {
+        int bit = (room_records[i].connections >> j) & 1;
+        b->rooms[i].connections[j] = (int)bit;
+        //if (i==0) {
+          //printf("%d: %d\n", j, (int)bit);
+        //}
+      }
+    }
+    fclose(fp);
+    return C_OK;
+}
+
+int hunter_load(struct Building* b, const char* path) {
+    // -*- Read File -*-
+    FILE* fp = fopen(path, "rf");
+    if (fp == NULL) {
+      perror("fopen");
+      return C_ERR_IO;
+    }
+
+    // -*- Load Hunters -*-
+    b->hunter_capacity = 2;
+    b->hunter_count = 0;
+    b->hunters = malloc(b->hunter_capacity * sizeof(Hunter *));
+    if (b->hunters == NULL) {
+      return C_ERR_ALLOC;
+    }
+    uint8_t hunter_record[3];
+    while (fread(&hunter_record, 1, sizeof(hunter_record), ))
+    if (b->hunter_count == b->hunter_capacity) {
+      int new_capacity = b->hunter_capacity *2;
+      Hunter **temp = malloc(new_capacity * sizeof(Hunter *));
+      if (temp == NULL) {
+        return C_ERR_ALLOC;
+      }
+      for (int i=0; i < b->hunter_count; i++) {
+        temp[i] == b->hunters[i];
+      }
+      free(b->hunters);
+      b->hunters = temp;
+      b->capacity = new_capacity;
+    }
+    fclose(fp);
+    return C_OK;
+}
+
+void building_print(const struct Building* b) {
+  printf("Building: %d rooms, entry: %s\n", b->room_count, b->rooms[b->entry].name);
+  for (int i=0; i<b->room_count; i++) {
+    int size = 1;
+    const Room *curr = &b->rooms[i];
+    for (int j=0; j<b->room_count; j++) {
+      if (curr->connections[j] == 1) {
+        size += strlen(b->rooms[j].name) +1;
+      }
+    }
+    char room_names[size];
+    room_names[0] = '\0';
+    for (int j=0; j<b->room_count; j++) {
+      if (curr->connections[j] == 1) {
+        strcat(room_names, b->rooms[j].name);
+        strcat(room_names, " ");
+      }
+    }
+    printf("[%d] %s -> %s\n", i, b->rooms[i].name, room_names);
+  }
+}
+
+void building_cleanup(struct Building* b) {
+  
+}
