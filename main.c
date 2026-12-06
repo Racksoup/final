@@ -14,8 +14,8 @@ int main(int argc, char* argv[])
 
     // TODO: load the building, then the crew, then place the ghost.
     Building building;
-    building_load(&building, argv[1]);
-    hunter_load(&building, argv[2]);
+    building_load(&building, config.building);
+    hunter_load(&building, config.crew);
     // TODO: run the drill: sequential, or threaded with --threaded.
     // TODO: print the results.
     building_print(&building);
