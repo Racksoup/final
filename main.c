@@ -4,8 +4,6 @@
 #include <string.h>
 #include <stdlib.h>
 
-#define MAX_ROOMS 32
-
 /* A starting point: change this file however you like. */
 int main(int argc, char* argv[])
 {
@@ -42,7 +40,7 @@ int building_load(Building* b, const char* path) {
     if (memcmp(&header.magic, "BLDG", 4) != 0) {
       return C_ERR_BAD_INPUT;
     }
-    if (header.room_count < 1 || header.room_count > 32 ||
+    if (header.room_count < 1 || header.room_count > BLDG_MAX_ROOMS ||
         header.entry > header.room_count) {
       return C_ERR_BAD_INPUT;
     }
@@ -69,7 +67,7 @@ int building_load(Building* b, const char* path) {
     //printf("room: %.24s, connections: %u\n", (char *)room_records[1].name, room_records[1].connections);
     for (int i=0; i<b->room_count; i++) {
       strcpy(b->rooms[i].name, (char *)room_records[i].name);
-      for (int j=0; j<32; j++) {
+      for (int j=0; j<BLDG_MAX_ROOMS; j++) {
         int bit = (room_records[i].connections >> j) & 1;
         b->rooms[i].connections[j] = (int)bit;
         //if (i==0) {
