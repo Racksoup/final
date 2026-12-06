@@ -39,7 +39,7 @@ typedef struct {
 
 typedef struct {
   int devices[5];
-  int case_board[3];
+  EvidenceByte case_board;
 } Van;
 
 typedef struct {
@@ -49,7 +49,7 @@ typedef struct {
   Van* van;
   int has_ghost;
   int hunter_count;
-  int evidence[3];
+  EvidenceByte evidence;
 } Room;
 
 typedef struct {
@@ -57,15 +57,15 @@ typedef struct {
   Room* room;
   int turn_count;
   //Recorder* recorder;
-  //Device* device;
-  int evidence[3];
+  enum EidenceType device;
+  EvidenceByte evidence;
   int fear;
   int fear_limit;
   //Trail* trail;
 } Hunter; 
 
 typedef struct {
-  //Type type;
+  enum GhostType type;
   Room* room;
   int turn_count;
   //Recorder* recorder;
