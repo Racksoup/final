@@ -14,6 +14,7 @@ int main(int argc, char* argv[])
     Building building;
     building_load(&building, config.building);
     hunter_load(&building, config.crew);
+    place_entities(&building, &config);
     // TODO: run the drill: sequential, or threaded with --threaded.
     // TODO: print the results.
     building_print(&building);
@@ -154,4 +155,15 @@ void building_cleanup(struct Building* b) {
   b->hunters = NULL;
   b->hunter_count = 0;
   b->hunter_capacity = 0;
+}
+
+void place_entities(const struct Building* b, struct Config* config) {
+  Room* entry = &b->rooms[b->entry];
+  // -*- init hunters -*-
+  for (int i=0; i<b->hunter_count; i++) {
+    b->hunters[i]->room = entry;
+    b->hunter[i]->evidence = EV_NONE;
+    b->hunter[i]->fear = 0;
+    b->hunter[i]->turn_count = 0;
+  }
 }

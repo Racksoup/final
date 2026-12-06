@@ -79,6 +79,7 @@ typedef struct Building{
   Hunter **hunters;
   int hunter_capacity;
   int hunter_count;
+  Ghost ghost;
 } Building;
 
 //typedef struct{
