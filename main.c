@@ -162,8 +162,13 @@ void place_entities(const struct Building* b, struct Config* config) {
   // -*- init hunters -*-
   for (int i=0; i<b->hunter_count; i++) {
     b->hunters[i]->room = entry;
-    b->hunter[i]->evidence = EV_NONE;
-    b->hunter[i]->fear = 0;
-    b->hunter[i]->turn_count = 0;
+    b->hunters[i]->evidence = EV_NONE;
+    b->hunters[i]->fear = 0;
+    b->hunters[i]->turn_count = 0;
   }
+  // -*- init ghost -*-
+  b->ghost.type = ghost_random();
+  // set ghost room to random room
+  b->ghost.room = &b->rooms[tools_rand_int(0, b->room_count)];
+  b->ghost.room->has_ghost = 1;
 }
