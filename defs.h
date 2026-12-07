@@ -96,6 +96,15 @@ void init_rooms(struct Building* building);
 void init_recorders(struct Building* building);
 void place_entities(struct Building* building);
 void game_loop(struct Building* building);
-
+// game funcs
+void room_enter(struct Building* b, void* entity);
+void room_leave(struct Building* b, void* entity);
+void room_haunt(struct Building* b, void* entity);
+void room_read(struct Building* b, void* entity);
+void room_found(struct Building* b, void* entity);
+void room_report(struct Building* b, void* entity);
+void room_checkout(struct Building* b, void* entity);
+void room_return(struct Building* b, void* entity);
+void room_exit(struct Building* b, void* entity);
 
 #endif

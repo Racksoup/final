@@ -208,3 +208,39 @@ void init_game(struct Building* b) {
 void game_loop(struct Building* b) {
 
 }
+
+void room_enter(struct Building* b, void* entity) {
+
+}
+
+void room_leave(struct Building* b, void* entity) {
+
+}
+
+void room_haunt(struct Building* b, void* entity) {
+
+}
+
+void room_read(struct Building* b, void* entity) {
+
+}
+
+void room_found(struct Building* b, void* entity) {
+
+}
+
+void room_report(struct Building* b, void* entity) {
+
+}
+
+void room_checkout(struct Building* b, void* entity) {
+
+}
+
+void room_return(struct Building* b, void* entity) {
+
+}
+
+void room_exit(struct Building* b, void* entity) {
+
+}
