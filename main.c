@@ -1,5 +1,3 @@
-#include <stdio.h>
-
 #include "defs.h"
 #include <string.h>
 #include <stdlib.h>
@@ -209,7 +207,7 @@ void init_game(struct Building* b) {
 
 void game_loop(struct Building* b) {
   // ghost 
-  // then hunters (and im guessing hunters need to pick up a device)
+  // then hunters 
   // when hunters return to the van they 
   //    get a new device
   //    leave current evidence
@@ -246,40 +244,65 @@ int count_evidence(EvidenceByte evidence) {
   return count;
 }
 
-void room_enter(struct Building* b, void* entity) {
-  
+void room_enter(struct Room* r, void* entity, int type, int on_trail) {
+  if (type == ENTITY_GHOST) {
+    Ghost* g = entity;
+    g->room = r;
+    r->has_ghost =1;
+    record_event(&g->recorder, REC_ENTER, r->index, 0);
+  }
+  if (type == ENTITY_HUNTER) {
+    Hunter* h = entity;
+    h->room = r;
+    r->hunter_count++;
+    record_event(&h->recorder, REC_ENTER, r->index, on_trail);
+  }
 }
 
-void room_leave(struct Building* b, void* entity) {
+void room_leave(struct Room* r, void* entity, int type) {
+  if (type == ENTITY_GHOST) {
+    Ghost* g = entity;
+    r->has_ghost =0;
+    record_event(&g->recorder, REC_LEAVE, r->index, 0);
+  }
+  if (type == ENTITY_HUNTER) {
+    Hunter* h = entity;
+    r->hunter_count--;
+    record_event(&h->recorder, REC_LEAVE, r->index, 0);
+  }
+}
+
+void room_haunt(struct Room* r, struct Ghost* g) {
 
 }
 
-void room_haunt(struct Building* b, struct Ghost* g) {
+void room_read(struct Room* r, struct Hunter* h) {
 
 }
 
-void room_read(struct Building* b, struct Hunter* h) {
+void room_found(struct Room* r, struct Hunter* h) {
 
 }
 
-void room_found(struct Building* b, struct Hunter* h) {
+void room_report(struct Room* r, struct Hunter* h) {
 
 }
 
-void room_report(struct Building* b, struct Hunter* h) {
+void room_checkout(struct Room* j, struct Hunter* h) {
 
 }
 
-void room_checkout(struct Building* b, struct Hunter* h) {
+void room_return(struct Room* r, struct Hunter* h) {
 
 }
 
-void room_return(struct Building* b, struct Hunter* h) {
+void room_exit(struct Room* r, void* entity, int type) {
+  if (type == ENTITY_GHOST) {
 
-}
+  }
+  if (type == ENTITY_HUNTER) {
 
-void room_exit(struct Building* b, void* entity) {
-
+  }
 }
 
 void ghost_turn(struct Building* b) {

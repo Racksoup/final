@@ -87,7 +87,6 @@ typedef struct Building{
 
 //} Trail;
 
-
 int  building_load(struct Building* building, const char* path);
 void building_print(const struct Building* building);
 void building_cleanup(struct Building* building);
@@ -98,18 +97,18 @@ void init_recorders(struct Building* building);
 void place_entities(struct Building* building);
 void game_loop(struct Building* building);
 // game funcs
-void room_enter(struct Building* b, void* entity);
-void room_leave(struct Building* b, void* entity);
-void room_haunt(struct Building* b, struct Ghost* g);
-void room_read(struct Building* b, struct Hunter* h);
-void room_found(struct Building* b, struct Hunter* h);
-void room_report(struct Building* b, struct Hunter* h);
-void room_checkout(struct Building* b, struct Hunter* h);
-void room_return(struct Building* b, struct Hunter* h);
-void room_exit(struct Building* b, void* entity);
-void ghost_turn(struct Building* b);
-void hunter_turn(struct Building* b, struct Hunter* h);
-void van_actions(struct Building* b, struct Hunter* h);
+void room_enter(struct Room* room, void* entity, int type, int on_trail);
+void room_leave(struct Room* room, void* entity, int type);
+void room_haunt(struct Room* room, struct Ghost* ghost);
+void room_read(struct Room* room, struct Hunter* hunter);
+void room_found(struct Room* room, struct Hunter* hunter);
+void room_report(struct Room* room, struct Hunter* hunter);
+void room_checkout(struct Room* room, struct Hunter* hunter);
+void room_return(struct Room* room, struct Hunter* hunter);
+void room_exit(struct Room* room, void* entity, int type);
+void ghost_turn(struct Building* building);
+void hunter_turn(struct Building* building, struct Hunter* hunter);
+void van_actions(struct Building* building, struct Hunter* hunter);
 // helper func
 int count_evidence(EvidenceByte evidence);
 
