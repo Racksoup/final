@@ -14,8 +14,10 @@ int main(int argc, char* argv[])
     Building building;
     building_load(&building, config.building);
     hunter_load(&building, config.crew);
-    place_entities(&building, &config);
+    init_rooms(&building);
+    place_entities(&building);
     // TODO: run the drill: sequential, or threaded with --threaded.
+    game_loop(&building);
     // TODO: print the results.
     building_print(&building);
     // TODO: clean up the building.
@@ -127,21 +129,24 @@ int hunter_load(struct Building* b, const char* path) {
 void building_print(const struct Building* b) {
   printf("Building: %d rooms, entry: %s\n", b->room_count, b->rooms[b->entry].name);
   for (int i=0; i<b->room_count; i++) {
+    // calculate size of string first
     int size = 1;
     const Room *curr = &b->rooms[i];
     for (int j=0; j<b->room_count; j++) {
       if (curr->connections[j] == 1) {
-        size += strlen(b->rooms[j].name) +1;
+        size += strlen(b->rooms[j].name) +2; // 2 for the comma and space
       }
     }
+    // concatenate string
     char room_names[size];
     room_names[0] = '\0';
     for (int j=0; j<b->room_count; j++) {
       if (curr->connections[j] == 1) {
         strcat(room_names, b->rooms[j].name);
-        strcat(room_names, " ");
+        strcat(room_names, ", ");
       }
     }
+    room_names[strlen(room_names) -2] = '\0'; // remove last comma
     printf("[%d] %s -> %s\n", i, b->rooms[i].name, room_names);
   }
 }
@@ -157,7 +162,7 @@ void building_cleanup(struct Building* b) {
   b->hunter_capacity = 0;
 }
 
-void place_entities(const struct Building* b, struct Config* config) {
+void place_entities(struct Building* b) {
   Room* entry = &b->rooms[b->entry];
   // -*- init hunters -*-
   for (int i=0; i<b->hunter_count; i++) {
@@ -165,7 +170,7 @@ void place_entities(const struct Building* b, struct Config* config) {
     b->hunters[i]->evidence = EV_NONE;
     b->hunters[i]->fear = 0;
     b->hunters[i]->turn_count = 0;
-    b->rooms[b->entry]->hunter_count++;
+    b->rooms[b->entry].hunter_count++;
   }
   // -*- init ghost -*-
   b->ghost.type = ghost_random();
@@ -174,10 +179,14 @@ void place_entities(const struct Building* b, struct Config* config) {
   b->ghost.room->has_ghost = 1;
 }
 
-void init_rooms(const struct Building* b) {
+void init_rooms(struct Building* b) {
   for (int i=0; i<b->room_count; i++) {
-    room->hunter_count = 0;
-    room->has_ghost = 0;
-    room->evidence = EV_NONE;
+    b->rooms[i].hunter_count = 0;
+    b->rooms[i].has_ghost = 0;
+    b->rooms[i].evidence = EV_NONE;
   }
+}
+
+void game_loop(struct Building* b) {
+
 }
