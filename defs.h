@@ -99,7 +99,7 @@ void game_loop(struct Building* building);
 // game funcs
 void room_enter(struct Room* room, void* entity, int type, int on_trail);
 void room_leave(struct Room* room, void* entity, int type);
-void room_haunt(struct Room* room, struct Ghost* ghost);
+void room_haunt(struct Ghost* ghost);
 void room_read(struct Room* room, struct Hunter* hunter);
 void room_found(struct Room* room, struct Hunter* hunter);
 void room_report(struct Room* room, struct Hunter* hunter);

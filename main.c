@@ -272,8 +272,14 @@ void room_leave(struct Room* r, void* entity, int type) {
   }
 }
 
-void room_haunt(struct Room* r, struct Ghost* g) {
-
+void room_haunt(struct Ghost* g) {
+  // use random 1-5 evidence, only keep it if it is one of 3 ghost evidences
+  EvidenceByte rand_ev;
+  do {
+    rand_ev = 1 << tools_rand_int(0,5);
+  } while (!(g->type & evidence));
+  g->room->evidence |= rand_ev;
+  record_event(&g->reorder, REC_HAUNT, g->room-index, rand_ev);
 }
 
 void room_read(struct Room* r, struct Hunter* h) {
