@@ -79,8 +79,15 @@ typedef struct Building{
   Hunter **hunters;
   int hunter_capacity;
   int hunter_count;
+  int active_hunters;
   Ghost ghost;
 } Building;
+
+typedef struct Game {
+  int ghost_found;
+  int active_hunters;
+  int ghost_active;
+}
 
 //typedef struct{
 
@@ -97,14 +104,17 @@ void init_recorders(struct Building* building);
 void place_entities(struct Building* building);
 void game_loop(struct Building* building);
 // game funcs
-void room_enter(struct Building* b, void* entity);
-void room_leave(struct Building* b, void* entity);
-void room_haunt(struct Building* b, void* entity);
-void room_read(struct Building* b, void* entity);
-void room_found(struct Building* b, void* entity);
-void room_report(struct Building* b, void* entity);
-void room_checkout(struct Building* b, void* entity);
-void room_return(struct Building* b, void* entity);
-void room_exit(struct Building* b, void* entity);
+void room_enter(struct Building* building, void* entity);
+void room_leave(struct Building* building, void* entity);
+void room_haunt(struct Building* building, void* entity);
+void room_read(struct Building* building, void* entity);
+void room_found(struct Building* building, void* entity);
+void room_report(struct Building* building, void* entity);
+void room_checkout(struct Building* building, void* entity);
+void room_return(struct Building* building, void* entity);
+void room_exit(struct Building* building, void* entity);
+void ghost_turn(struct Building* building);
+void hunter_turn(struct Building* building);
+void van_actions(struct Building* building);
 
 #endif

@@ -168,8 +168,9 @@ void place_entities(struct Building* b) {
     b->hunters[i]->room = &b->rooms[b->entry];
     b->hunters[i]->evidence = EV_NONE;
     b->hunters[i]->fear = 0;
-    b->hunters[i]->turn_count = 0;
+    b->hunters[i]->turn_count = 200;
     b->rooms[b->entry].hunter_count++;
+    b->active_hunters++;
     record_event(&b->hunters[i]->recorder, REC_INIT, b->hunters[i]->room->index, 0);
   }
   // -*- init ghost -*-
@@ -177,6 +178,7 @@ void place_entities(struct Building* b) {
   // set ghost room to random room
   b->ghost.room = &b->rooms[tools_rand_int(0, b->room_count)];
   b->ghost.room->has_ghost = 1;
+  b->ghost.turn_count = 200;
   record_event(&b->ghost.recorder, REC_INIT, b->ghost.room->index, b->ghost.type);
 }
 
@@ -206,11 +208,43 @@ void init_game(struct Building* b) {
 }
 
 void game_loop(struct Building* b) {
+  // ghost 
+  // then hunters (and im guessing hunters need to pick up a device)
+  // when hunters return to the van they 
+  //    get a new device
+  //    leave current evidence
+  //    game end check
+  // default game end check happens every round if no entities are in the building
 
+  // -- how the game works --
+  // every round the all hunters move and the ghost may move or haunt 
+  //          ghosts can't move if a hunter is in the room
+  // fear -> leave(e) -> check at van, report, solved(e), swap
+  // not at van -> holding device, search, move(trail or next)
+  // if a hunter isn't holding a device it's at the van waiting for one to be availabe
+  // hunters keep their device and evidence if they leave
+  // hunter reaching entry clears a trail
+  // ghosts do one of idle, haunt, move
+  // ghost leaves when turn budget is done (dawn)
+  // dawn? haunt? move? hunter here?
+  // 
+  while(count_evidence(b->van->evidence) <3 || b->active_hunters >0) {
+    
+  }
+}
+
+int count_evidence(EvidenceByte evidence) {
+  int count =0;
+  for (int i=0; i<8; i++) {
+    if (evidence & (1<<i)) {
+      count++;
+    }
+  }
+  return count;
 }
 
 void room_enter(struct Building* b, void* entity) {
-
+  
 }
 
 void room_leave(struct Building* b, void* entity) {
@@ -242,5 +276,17 @@ void room_return(struct Building* b, void* entity) {
 }
 
 void room_exit(struct Building* b, void* entity) {
+
+}
+
+void ghost_turn(struct Building* b) {
+
+}
+
+void hunter_turn(struct Building* b) {
+
+}
+
+void van_actions(struct Building* b) {
 
 }
