@@ -14,8 +14,7 @@ int main(int argc, char* argv[])
     Building building;
     building_load(&building, config.building);
     hunter_load(&building, config.crew);
-    init_rooms(&building);
-    place_entities(&building);
+    init_game(&building);
     // TODO: run the drill: sequential, or threaded with --threaded.
     game_loop(&building);
     // TODO: print the results.
@@ -174,6 +173,8 @@ void place_entities(struct Building* b) {
   }
   // -*- init ghost -*-
   b->ghost.type = ghost_random();
+  // -*- init van -*-
+  b->van.case_board = EV_NONE;
   // set ghost room to random room
   b->ghost.room = &b->rooms[tools_rand_int(0, b->room_count)];
   b->ghost.room->has_ghost = 1;
@@ -185,6 +186,11 @@ void init_rooms(struct Building* b) {
     b->rooms[i].has_ghost = 0;
     b->rooms[i].evidence = EV_NONE;
   }
+}
+
+void init_game(struct Building* b) {
+  init_rooms(b);
+  place_entities(b);
 }
 
 void game_loop(struct Building* b) {

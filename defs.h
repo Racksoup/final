@@ -91,8 +91,10 @@ int  building_load(struct Building* building, const char* path);
 void building_print(const struct Building* building);
 void building_cleanup(struct Building* building);
 int  hunter_load(struct Building* building, const char* path);
+void init_game(struct Building* building);
 void place_entities(struct Building* building);
 void init_rooms(struct Building* building);
 void game_loop(struct Building* building);
+
 
 #endif
