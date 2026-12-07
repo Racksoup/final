@@ -173,8 +173,6 @@ void place_entities(struct Building* b) {
   }
   // -*- init ghost -*-
   b->ghost.type = ghost_random();
-  // -*- init van -*-
-  b->van.case_board = EV_NONE;
   // set ghost room to random room
   b->ghost.room = &b->rooms[tools_rand_int(0, b->room_count)];
   b->ghost.room->has_ghost = 1;
@@ -188,8 +186,16 @@ void init_rooms(struct Building* b) {
   }
 }
 
+void init_recorders(struct Building* b) {
+  //hunters
+  //ghost
+}
+
 void init_game(struct Building* b) {
   init_rooms(b);
+  init_recorders(b);
+  // -*- init van -*-
+  b->van.case_board = EV_NONE;
   place_entities(b);
 }
 
