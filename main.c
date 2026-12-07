@@ -170,12 +170,14 @@ void place_entities(struct Building* b) {
     b->hunters[i]->fear = 0;
     b->hunters[i]->turn_count = 0;
     b->rooms[b->entry].hunter_count++;
+    record_event(b->hunters[i]->recorder, REC_INIT, b->hunters[i]->room->index, 0);
   }
   // -*- init ghost -*-
   b->ghost.type = ghost_random();
   // set ghost room to random room
   b->ghost.room = &b->rooms[tools_rand_int(0, b->room_count)];
   b->ghost.room->has_ghost = 1;
+  record_event(b->ghost->recorder, REC_INIT, b->ghost->room->index, b->ghost->type);
 }
 
 void init_rooms(struct Building* b) {
