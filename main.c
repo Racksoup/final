@@ -277,9 +277,9 @@ void room_haunt(struct Ghost* g) {
   EvidenceByte rand_ev;
   do {
     rand_ev = 1 << tools_rand_int(0,5);
-  } while (!(g->type & evidence));
+  } while (!(g->type & rand_ev));
   g->room->evidence |= rand_ev;
-  record_event(&g->reorder, REC_HAUNT, g->room-index, rand_ev);
+  record_event(&g->recorder, REC_HAUNT, g->room->index, rand_ev);
 }
 
 void room_read(struct Room* r, struct Hunter* h) {
