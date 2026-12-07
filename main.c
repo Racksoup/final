@@ -188,7 +188,11 @@ void init_rooms(struct Building* b) {
 
 void init_recorders(struct Building* b) {
   //hunters
+  for (int i=0; i<b->hunter_count; i++) {
+    recorder_open(b->hunters[i]->recorder, ENTITY_HUNTER, i); // index for hunters
+  }
   //ghost
+  recorder_open(b->ghost->recorder, ENTITY_GHOST, 0); // 0 for ghosts
 }
 
 void init_game(struct Building* b) {

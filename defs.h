@@ -56,7 +56,7 @@ typedef struct {
   char name[24];
   Room* room;
   int turn_count;
-  //Recorder* recorder;
+  struct Recorder recorder;
   enum EvidenceType device;
   EvidenceByte evidence;
   int fear;
@@ -68,7 +68,7 @@ typedef struct {
   enum GhostType type;
   Room* room;
   int turn_count;
-  //Recorder* recorder;
+  struct Recorder recorder;
 } Ghost;
 
 typedef struct Building{
