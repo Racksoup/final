@@ -37,12 +37,12 @@ typedef struct {
   uint32_t connections;
 } Room_Record;
 
-typedef struct {
+typedef struct Van{
   int devices[5];
   EvidenceByte case_board;
 } Van;
 
-typedef struct {
+typedef struct Room{
   char name[24];
   int index;
   int connections[32];
@@ -52,7 +52,7 @@ typedef struct {
   EvidenceByte evidence;
 } Room;
 
-typedef struct {
+typedef struct Hunter{
   char name[24];
   Room* room;
   int turn_count;
@@ -64,7 +64,7 @@ typedef struct {
   //Trail* trail;
 } Hunter; 
 
-typedef struct {
+typedef struct Ghost{
   enum GhostType type;
   Room* room;
   int turn_count;
@@ -83,12 +83,6 @@ typedef struct Building{
   Ghost ghost;
 } Building;
 
-typedef struct Game {
-  int ghost_found;
-  int active_hunters;
-  int ghost_active;
-}
-
 //typedef struct{
 
 //} Trail;
@@ -104,17 +98,19 @@ void init_recorders(struct Building* building);
 void place_entities(struct Building* building);
 void game_loop(struct Building* building);
 // game funcs
-void room_enter(struct Building* building, void* entity);
-void room_leave(struct Building* building, void* entity);
-void room_haunt(struct Building* building, void* entity);
-void room_read(struct Building* building, void* entity);
-void room_found(struct Building* building, void* entity);
-void room_report(struct Building* building, void* entity);
-void room_checkout(struct Building* building, void* entity);
-void room_return(struct Building* building, void* entity);
-void room_exit(struct Building* building, void* entity);
-void ghost_turn(struct Building* building);
-void hunter_turn(struct Building* building);
-void van_actions(struct Building* building);
+void room_enter(struct Building* b, void* entity);
+void room_leave(struct Building* b, void* entity);
+void room_haunt(struct Building* b, struct Ghost* g);
+void room_read(struct Building* b, struct Hunter* h);
+void room_found(struct Building* b, struct Hunter* h);
+void room_report(struct Building* b, struct Hunter* h);
+void room_checkout(struct Building* b, struct Hunter* h);
+void room_return(struct Building* b, struct Hunter* h);
+void room_exit(struct Building* b, void* entity);
+void ghost_turn(struct Building* b);
+void hunter_turn(struct Building* b, struct Hunter* h);
+void van_actions(struct Building* b, struct Hunter* h);
+// helper func
+int count_evidence(EvidenceByte evidence);
 
 #endif

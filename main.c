@@ -228,8 +228,11 @@ void game_loop(struct Building* b) {
   // ghost leaves when turn budget is done (dawn)
   // dawn? haunt? move? hunter here?
   // 
-  while(count_evidence(b->van->evidence) <3 || b->active_hunters >0) {
-    
+  while(count_evidence(b->van.case_board) <3 || b->active_hunters >0) {
+    ghost_turn(b);
+    for (int i=0; i<b->hunter_count; i++) {
+      hunter_turn(b, b->hunters[i]);
+    }
   }
 }
 
@@ -251,27 +254,27 @@ void room_leave(struct Building* b, void* entity) {
 
 }
 
-void room_haunt(struct Building* b, void* entity) {
+void room_haunt(struct Building* b, struct Ghost* g) {
 
 }
 
-void room_read(struct Building* b, void* entity) {
+void room_read(struct Building* b, struct Hunter* h) {
 
 }
 
-void room_found(struct Building* b, void* entity) {
+void room_found(struct Building* b, struct Hunter* h) {
 
 }
 
-void room_report(struct Building* b, void* entity) {
+void room_report(struct Building* b, struct Hunter* h) {
 
 }
 
-void room_checkout(struct Building* b, void* entity) {
+void room_checkout(struct Building* b, struct Hunter* h) {
 
 }
 
-void room_return(struct Building* b, void* entity) {
+void room_return(struct Building* b, struct Hunter* h) {
 
 }
 
@@ -283,10 +286,10 @@ void ghost_turn(struct Building* b) {
 
 }
 
-void hunter_turn(struct Building* b) {
+void hunter_turn(struct Building* b, struct Hunter* h) {
 
 }
 
-void van_actions(struct Building* b) {
+void van_actions(struct Building* b, struct Hunter* h) {
 
 }
